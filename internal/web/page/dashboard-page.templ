@@ -6,6 +6,7 @@ import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/proper
 
 import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/layout"
 import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/button"
+import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/svgicon"
 
 type DashboardPageProps struct {
 	CardListProps CardListProps
@@ -27,7 +28,7 @@ templ DashboardPage(props DashboardPageProps) {
 					Href:    "/property/create",
 				}) {
 					<div class="flex items-center justify-center gap-2">
-						<svg class="fill-current size-6"><use href="/assets/add-icon.svg"></use></svg>
+						@svgicon.Add()
 						<span>Add property</span>
 					</div>
 				}
@@ -69,32 +70,39 @@ templ StatCardList(props StatCardListProps) {
 		class="grid grid-cols-1 md:grid-cols-2 lg:grid-col-4 xl:grid-cols-4 gap-4 mb-8"
 	>
 		@statcard.StatCard(statcard.StatCardProps{
-			Title:     "Total tenants",
-			Value:     props.TotalTenants,
-			Subtitle:  "Active units",
-			Icon:      "/assets/tenants-icon.svg",
-			IconClass: "fill-current",
+			Title:    "Total tenants",
+			Value:    props.TotalTenants,
+			Subtitle: "Active units",
+			Icon: svgicon.Tenants(svgicon.Props{
+				Size: 36,
+			}),
 		})
 		@statcard.StatCard(statcard.StatCardProps{
-			Title:     "Paid",
-			Value:     props.TotalPaidTenants,
-			Subtitle:  "Collected payments",
-			Icon:      "/assets/paid-icon.svg",
-			IconClass: "fill-(--paid-color)",
+			Title:    "Paid",
+			Value:    props.TotalPaidTenants,
+			Subtitle: "Collected payments",
+			Icon: svgicon.Paid(svgicon.Props{
+				Class: "fill-(--paid-color)",
+				Size:  36,
+			}),
 		})
 		@statcard.StatCard(statcard.StatCardProps{
-			Title:     "Unpaid",
-			Value:     props.TotalUnpaidTenants,
-			Subtitle:  "Awaiting payments",
-			Icon:      "/assets/unpaid-icon.svg",
-			IconClass: "fill-(--unpaid-color)",
+			Title:    "Unpaid",
+			Value:    props.TotalUnpaidTenants,
+			Subtitle: "Awaiting payments",
+			Icon: svgicon.Unpaid(svgicon.Props{
+				Class: "fill-(--unpaid-color)",
+				Size:  36,
+			}),
 		})
 		@statcard.StatCard(statcard.StatCardProps{
-			Title:     "Late",
-			Value:     props.TotalLateTenants,
-			Subtitle:  "Overdue payments",
-			Icon:      "/assets/late-icon.svg",
-			IconClass: "fill-(--late-color)",
+			Title:    "Late",
+			Value:    props.TotalLateTenants,
+			Subtitle: "Overdue payments",
+			Icon: svgicon.Late(svgicon.Props{
+				Class: "fill-(--late-color)",
+				Size:  36,
+			}),
 		})
 	</div>
 }

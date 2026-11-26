@@ -15,6 +15,7 @@ import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/proper
 
 import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/layout"
 import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/button"
+import "github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/svgicon"
 
 type DashboardPageProps struct {
 	CardListProps CardListProps
@@ -74,7 +75,15 @@ func DashboardPage(props DashboardPageProps) templ.Component {
 					}()
 				}
 				ctx = templ.InitializeContext(ctx)
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"flex items-center justify-center gap-2\"><svg class=\"fill-current size-6\"><use href=\"/assets/add-icon.svg\"></use></svg> <span>Add property</span></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"flex items-center justify-center gap-2\">")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = svgicon.Add().Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<span>Add property</span></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -87,7 +96,7 @@ func DashboardPage(props DashboardPageProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -95,7 +104,7 @@ func DashboardPage(props DashboardPageProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -131,7 +140,7 @@ func CardList(props CardListProps) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div id=\"card-list\" class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-col-3 xl:grid-cols-3 gap-4 flex-1 overflow-auto\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div id=\"card-list\" class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-col-3 xl:grid-cols-3 gap-4 flex-1 overflow-auto\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -147,7 +156,7 @@ func CardList(props CardListProps) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -179,51 +188,58 @@ func StatCardList(props StatCardListProps) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div id=\"stat-card-list\" class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-col-4 xl:grid-cols-4 gap-4 mb-8\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div id=\"stat-card-list\" class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-col-4 xl:grid-cols-4 gap-4 mb-8\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = statcard.StatCard(statcard.StatCardProps{
-			Title:     "Total tenants",
-			Value:     props.TotalTenants,
-			Subtitle:  "Active units",
-			Icon:      "/assets/tenants-icon.svg",
-			IconClass: "fill-current",
+			Title:    "Total tenants",
+			Value:    props.TotalTenants,
+			Subtitle: "Active units",
+			Icon: svgicon.Tenants(svgicon.Props{
+				Size: 36,
+			}),
 		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = statcard.StatCard(statcard.StatCardProps{
-			Title:     "Paid",
-			Value:     props.TotalPaidTenants,
-			Subtitle:  "Collected payments",
-			Icon:      "/assets/paid-icon.svg",
-			IconClass: "fill-(--paid-color)",
+			Title:    "Paid",
+			Value:    props.TotalPaidTenants,
+			Subtitle: "Collected payments",
+			Icon: svgicon.Paid(svgicon.Props{
+				Class: "fill-(--paid-color)",
+				Size:  36,
+			}),
 		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = statcard.StatCard(statcard.StatCardProps{
-			Title:     "Unpaid",
-			Value:     props.TotalUnpaidTenants,
-			Subtitle:  "Awaiting payments",
-			Icon:      "/assets/unpaid-icon.svg",
-			IconClass: "fill-(--unpaid-color)",
+			Title:    "Unpaid",
+			Value:    props.TotalUnpaidTenants,
+			Subtitle: "Awaiting payments",
+			Icon: svgicon.Unpaid(svgicon.Props{
+				Class: "fill-(--unpaid-color)",
+				Size:  36,
+			}),
 		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = statcard.StatCard(statcard.StatCardProps{
-			Title:     "Late",
-			Value:     props.TotalLateTenants,
-			Subtitle:  "Overdue payments",
-			Icon:      "/assets/late-icon.svg",
-			IconClass: "fill-(--late-color)",
+			Title:    "Late",
+			Value:    props.TotalLateTenants,
+			Subtitle: "Overdue payments",
+			Icon: svgicon.Late(svgicon.Props{
+				Class: "fill-(--late-color)",
+				Size:  36,
+			}),
 		}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -1,6 +1,11 @@
 package statcard
 
-import "github.com/Se7enSe7enSe7en/tenant-manager/internal/utils"
+type StatCardProps struct {
+	Title    string
+	Value    string
+	Subtitle string // optional
+	Icon     templ.Component
+}
 
 templ StatCard(props StatCardProps) {
 	<div class="stat-card bg-card flex min-w-4 p-4 border rounded-lg justify-between">
@@ -11,10 +16,8 @@ templ StatCard(props StatCardProps) {
 				<p class="text-xs">{ props.Subtitle }</p>
 			}
 		</div>
-		if props.Icon != "" {
-			<svg class={ utils.ClassNameJoin("bg-(--surface-3) rounded-lg size-12 p-2", props.IconClass) }>
-				<use href={ props.Icon }></use>
-			</svg>
+		if props.Icon != nil {
+			@props.Icon
 		}
 	</div>
 }
