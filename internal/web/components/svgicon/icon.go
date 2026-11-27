@@ -83,14 +83,17 @@ func generateSVG(name string, props Props) (string, error) {
 	// Construct the final SVG string
 	class := strings.TrimSpace(props.Class)
 	if !strings.Contains(class, "fill-") {
-		class += "fill-current"
+		class += " " + "fill-current"
+		class = strings.TrimSpace(class)
 	}
 
 	size := props.Size
 	if size == 0 {
 		size = 24
 	}
-	return fmt.Sprintf("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 0 24 24\" class=\"%s\"%s>%s</svg>",
+
+	// viewBox="0 -960 960 960" is the native svg dimension of google icons
+	return fmt.Sprintf("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"%d\" height=\"%d\" viewBox=\"0 -960 960 960\" class=\"%s\"%s>%s</svg>",
 		size, size, templ.EscapeString(class), attrString(props.Attributes), content), nil
 }
 

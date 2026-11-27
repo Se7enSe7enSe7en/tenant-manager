@@ -218,5 +218,12 @@ tasks:
       - scp ./docker-compose.yml {{.REMOTE_USER}}@{{.REMOTE_HOST}}:{{.REMOTE_PATH}}/
       - scp ./.env.prod.example {{.REMOTE_USER}}@{{.REMOTE_HOST}}:{{.REMOTE_PATH}}/
 
+  get-google-icons:
+    desc: Fetch Google Material Symbol SVGs and regenerate icon_data.go
+    vars:
+      ICON_SIZE: 24 # google icon possible sizes (20, 24, 40, 48)
+    cmds:
+      - go run ./scripts/get_google_icons.go -size={{.ICON_SIZE}}
+
   default:
     - task: dev
