@@ -9,16 +9,19 @@ project/
     ├── handler/         # HTTP handlers (presentation layer)
     ├── service/         # Business logic (also serves as the usecase layer)
     ├── repository/      # Data access layer (sqlc will generated files based on .query.sql files)
+    ├── store/           # View models (Datastar signal structs)
     ├── middleware/      # HTTP middleware
     ├── routes/          # Route definitions
     ├── database/        # Database setup & migrations (model and repository layer is handled by sqlc)
     │   ├── generated/   # sqlc generated files from .query.sql files
     │   └── migrations/  # migration files using goose
     ├── validation/      # Input validators
+    ├── app/             # Application
     ├── config/          # Configuration management
     ├── constants/       # Constant variables
     ├── ctxkeys/         # Context key definitions
-    ├── logger/          # Structured logging
+    ├── logger/          # Structured logging (TODO)
+    ├── errs/            # error handling
     ├── utils/           # Shared utilities
     ├── auth/            # auth logic
     └── web/             # Front end (templ templates)
