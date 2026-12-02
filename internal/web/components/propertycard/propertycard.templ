@@ -81,8 +81,9 @@ templ PropertyCard(props PropertyCardProps) {
 			// if $is_body_panel_open == true
 			<div class="flex flex-col gap-2" data-class:hidden={ signals.Not("is_body_panel_open") } data-show={ signals.Signal("is_body_panel_open") }>
 				@button.Button(button.ButtonArgs{
-					Class:   "flex flex-1",
-					Variant: "secondary",
+					Class:    "flex flex-1",
+					Variant:  "secondary",
+					Disabled: true, // TODO: disable for now, since we don't have the details page yet
 				}) {
 					Property Details
 				}

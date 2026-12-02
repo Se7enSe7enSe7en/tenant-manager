@@ -197,8 +197,9 @@ func PropertyCard(props PropertyCardProps) templ.Component {
 			return nil
 		})
 		templ_7745c5c3_Err = button.Button(button.ButtonArgs{
-			Class:   "flex flex-1",
-			Variant: "secondary",
+			Class:    "flex flex-1",
+			Variant:  "secondary",
+			Disabled: true, // TODO: disable for now, since we don't have the details page yet
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var11), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
