@@ -126,6 +126,7 @@ func main() {
 	mux.Handle("GET /dashboard", protect(pageHandler.DashboardPage))
 	mux.Handle("GET /property/create", protect(pageHandler.CreatePropertyPage))
 	mux.Handle("GET /tenant/create", protect(pageHandler.CreateTenantPage))
+	mux.Handle("GET /tenant/{id}", protect(pageHandler.DetailsTenantPage))
 	mux.Handle("GET /trade/create", protect(pageHandler.CreateTradePage))
 
 	// CRUD handlers

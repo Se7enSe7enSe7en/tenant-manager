@@ -1,7 +1,7 @@
 package store
 
 // this is the store/view model for the create tenant handler
-type CreateTenantSignals struct {
+type TenantSignals struct {
 	// for tenant table
 	PropertyId  string `json:"property_id"`
 	Name        string `json:"name"`

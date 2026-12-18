@@ -290,10 +290,10 @@ func TenantCard(props TenantCardProps) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = button.Button(button.ButtonArgs{
-			Class:    "flex flex-1",
-			Variant:  "secondary",
-			Disabled: true, // TODO: temporarily disabled, we haven't made Tenant Details Page yet
+		templ_7745c5c3_Err = button.LinkButton(button.LinkButtonArgs{
+			Class:   "flex flex-1",
+			Variant: "secondary",
+			Href:    fmt.Sprintf("tenant/%v", props.LeaseId), // TODO: refactor tenant service, change getting tenant and lease details through LeaseService, change this to get all details through tenant service instead, so that we can change the id we use here to tenantId instead of leaseId
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err

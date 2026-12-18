@@ -40,7 +40,7 @@ func Badge(props BadgeProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var2 = []any{utils.ClassNameJoin(
+			var templ_7745c5c3_Var2 = []any{utils.TwMerge(
 				"flex rounded-full border items-center justify-center gap-3 px-2 font-semibold",
 				statusColorClassName(props.Status),
 			)}
@@ -83,7 +83,7 @@ func Badge(props BadgeProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var4 = []any{utils.ClassNameJoin("absolute", statusDotAnimationClassName(props.Status))}
+			var templ_7745c5c3_Var4 = []any{utils.TwMerge("absolute", statusDotAnimationClassName(props.Status))}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var4...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

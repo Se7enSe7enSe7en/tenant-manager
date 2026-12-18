@@ -36,7 +36,7 @@ func Circle(props CircleProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var2 = []any{utils.ClassNameJoin(
+			var templ_7745c5c3_Var2 = []any{utils.TwMerge(
 				"flex aspect-square rounded-full border",
 				statusColorClassName(props.Status))}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var2...)

@@ -40,7 +40,7 @@ func CreateTenantPage(props CreateTenantPageProps) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		signals := utils.Signals("create_tenant_signals", store.CreateTenantSignals{
+		signals := utils.Signals("create_tenant_signals", store.TenantSignals{
 			PropertyId:      props.PropertyId,
 			Name:            "",
 			Email:           "",

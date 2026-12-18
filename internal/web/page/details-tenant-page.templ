@@ -1,0 +1,175 @@
+package page
+
+import (
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/store"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/utils"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/button"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/field"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/input"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/layout"
+)
+
+type DetailsTenantPageProps struct {
+	TenantSignals   store.TenantSignals
+	PropertySignals store.PropertySignals
+}
+
+templ DetailsTenantPage(props DetailsTenantPageProps) {
+	{{
+		tenantSignals := utils.Signals("tenant_signals", props.TenantSignals)
+		propertySignals := utils.Signals("property_signals", props.PropertySignals)
+		localSignals := utils.Signals("local_signals", struct {
+			Tenant
+		})
+	}}
+	@layout.Default() {
+		<div class="grid grid-cols-12 gap-4">
+			<pre data-json-signals></pre> // DEBUG
+			<div class="p-4 m-3 col-span-12 lg:col-start-4 lg:col-span-6 border bg-card">
+				<form data-signals={ tenantSignals.DataSignals }>
+					@field.Group() {
+						@field.Set() {
+							@field.Legend() {
+								Tenant Details
+							}
+							@field.Field() {
+								@field.Label() {
+									Name: 
+								}
+								@input.Input(input.InputArgs{
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.name",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Email: 
+								}
+								@input.Input(input.InputArgs{
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.email",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Phone number: 
+								}
+								@input.Input(input.InputArgs{
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.phone_number",
+									},
+								})
+							}
+						}
+						@field.Separator()
+						@field.Set() {
+							@field.Legend() {
+								Lease Details
+							}
+							@field.Field() {
+								@field.Label() {
+									Start Date: 
+								}
+								@input.Input(input.InputArgs{
+									Type:     "date",
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.start_date",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Next Due Date:
+								}
+								@input.Input(input.InputArgs{
+									Type:     "date",
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.next_due_date",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Rent day: 
+								}
+								@input.Input(input.InputArgs{
+									Type:     "number",
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "tenant_signals.expected_rent_day",
+									},
+								})
+							}
+						}
+					}
+					// footer section 
+					<div class="mt-4 flex justify-end">
+						// edit button toggle
+						@button.Button(button.ButtonArgs{}) {
+							Edit
+						}
+					</div>
+				</form>
+			</div>
+			<div class="p-4 m-3 col-span-12 lg:col-start-4 lg:col-span-6 border bg-card">
+				<form data-signals={ propertySignals.DataSignals }>
+					@field.Group() {
+						@field.Set() {
+							@field.Legend() {
+								Property Details
+							}
+							@field.Field() {
+								@field.Label() {
+									Name:
+								}
+								@input.Input(input.InputArgs{
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "property_signals.name",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Address:
+								}
+								@input.Input(input.InputArgs{
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "property_signals.address",
+									},
+								})
+							}
+							@field.Field() {
+								@field.Label() {
+									Rent amount:
+								}
+								@input.Input(input.InputArgs{
+									Type:     "number",
+									Disabled: true,
+									Attributes: templ.Attributes{
+										"data-bind": "property_signals.rent_amount",
+									},
+								})
+							}
+						}
+					}
+				</form>
+			</div>
+			<div class="p-4 m-3 col-span-12 lg:col-start-4 lg:col-span-6 border bg-card">
+				@field.Legend() {
+					Transaction history
+				}
+				// TODO: make some sort of table showing the history, use the Trade entity in the DB
+				🚧 under construction 🚧	
+			</div>
+		</div>
+	}
+}

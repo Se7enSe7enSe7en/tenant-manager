@@ -29,7 +29,7 @@ func NewTenantHandler(tenantService service.TenantService, registrationService s
 func (h *TenantHandler) CreateTenant(w http.ResponseWriter, r *http.Request) {
 	// parse using datastar signals
 	var payload struct {
-		CreateTenantSignals store.CreateTenantSignals `json:"create_tenant_signals"`
+		CreateTenantSignals store.TenantSignals `json:"create_tenant_signals"`
 	}
 	if err := datastar.ReadSignals(r, &payload); err != nil {
 		errs.Http(w, r, err, http.StatusInternalServerError)

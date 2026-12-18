@@ -4,7 +4,7 @@ import "github.com/Se7enSe7enSe7en/tenant-manager/internal/utils"
 
 templ Circle(props CircleProps) {
 	<span
-		class={ utils.ClassNameJoin(
+		class={ utils.TwMerge(
             "flex aspect-square rounded-full border", 
             statusColorClassName(props.Status)) }
 		data-tooltip={ props.Status.String() }

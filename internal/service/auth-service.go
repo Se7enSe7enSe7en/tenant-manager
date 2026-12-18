@@ -123,7 +123,7 @@ func (s *authService) Login(ctx context.Context, email string, password string) 
 
 	err = auth.CheckPasswordHash(password, *identity.PasswordHash)
 	if err != nil {
-		logger.Debug("Login() CheckPasswordHash(): ", err)
+		logger.Debug("Login() CheckPasswordHash(): %q", err)
 
 		if errors.Is(err, bcrypt.ErrMismatchedHashAndPassword) {
 			return repo.User{}, repo.Session{}, auth.ErrInvalidCredentials

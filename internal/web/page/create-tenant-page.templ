@@ -16,7 +16,7 @@ type CreateTenantPageProps struct {
 
 templ CreateTenantPage(props CreateTenantPageProps) {
 	{{
-		signals := utils.Signals("create_tenant_signals", store.CreateTenantSignals{
+		signals := utils.Signals("create_tenant_signals", store.TenantSignals{
 			PropertyId:      props.PropertyId,
 			Name:            "",
 			Email:           "",

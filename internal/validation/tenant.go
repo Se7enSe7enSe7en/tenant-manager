@@ -16,7 +16,7 @@ var CreateTenantError = struct {
 	InvalidExpectedRentDay: errors.New("Choose a day between 1 and 31"),
 }
 
-func CheckCreateTenantForm(form store.CreateTenantSignals) error {
+func CheckCreateTenantForm(form store.TenantSignals) error {
 	// TODO: complete validation
 
 	if form.PropertyId == "" {

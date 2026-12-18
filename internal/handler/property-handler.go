@@ -33,7 +33,7 @@ func (h *propertyHandler) CreateProperty(w http.ResponseWriter, r *http.Request)
 
 	// parse signals
 	var payload struct {
-		CreatePropertySignals store.CreatePropertySignals `json:"create_property_signals"`
+		CreatePropertySignals store.PropertySignals `json:"create_property_signals"`
 	}
 	err := datastar.ReadSignals(r, &payload)
 	if err != nil {

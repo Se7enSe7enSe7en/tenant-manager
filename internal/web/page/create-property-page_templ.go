@@ -40,7 +40,7 @@ func CreatePropertyPage() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		signals := utils.Signals("create_property_signals", store.CreatePropertySignals{
+		signals := utils.Signals("create_property_signals", store.PropertySignals{
 			Name:       "",
 			RentAmount: 0,
 			Address:    "",

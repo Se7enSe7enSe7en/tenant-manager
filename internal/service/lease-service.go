@@ -1,5 +1,7 @@
 package service
 
+// TODO: I'm starting to think that it would be better to move all lease service functions into tenant service, refactor later
+
 import (
 	"context"
 	"strconv"

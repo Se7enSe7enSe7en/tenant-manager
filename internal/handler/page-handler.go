@@ -8,6 +8,7 @@ import (
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/ctxkeys"
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/errs"
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/service"
+	"github.com/Se7enSe7enSe7en/tenant-manager/internal/store"
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/utils"
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/propertycard"
 	"github.com/Se7enSe7enSe7en/tenant-manager/internal/web/components/tenantcard"
@@ -170,6 +171,50 @@ func (h *PageHandler) CreateTenantPage(w http.ResponseWriter, r *http.Request) {
 	}).Render(r.Context(), w)
 }
 
+func (h *PageHandler) DetailsTenantPage(w http.ResponseWriter, r *http.Request) {
+	leaseId := r.PathValue("id") // TODO: refactor this to tenantId when we have a way to get tenant and lease details from TenantService
+	leaseIdUuid, err := uuid.Parse(leaseId)
+	if err != nil {
+		errs.Http(w, r, err, http.StatusBadRequest)
+		return
+	}
+
+	// get tenant and lease details from db
+	lease, err := h.LeaseService.GetLease(r.Context(), leaseIdUuid) // TODO: refactor this into TenantService.GetTenantWithLease instead
+	if err != nil {
+		errs.Http(w, r, err, http.StatusInternalServerError)
+		return
+	}
+
+	// get property details from db
+	property, err := h.PropertyService.GetProperty(r.Context(), lease.PropertyID.UUID)
+	if err != nil {
+		errs.Http(w, r, err, http.StatusInternalServerError)
+		return
+	}
+
+	page.DetailsTenantPage(page.DetailsTenantPageProps{
+		TenantSignals: store.TenantSignals{
+			PropertyId:      lease.PropertyID.UUID.String(),
+			Name:            utils.Deref(lease.TenantName),
+			Email:           utils.Deref(lease.TenantEmail),
+			PhoneNumber:     utils.Deref(lease.TenantPhoneNumber),
+			ExpectedRentDay: int(lease.ExpectedRentDay),
+			StartDate:       lease.StartDate.Format("2006-01-02"), // TODO: create a util helper function
+			IsMonthAdvance:  lease.IsMonthAdvance,
+			DepositAmount:   lease.DepositAmount.InexactFloat64(),
+			NextDueDate:     lease.ExpiryDate.Format("2006-01-02"),
+			FormError:       "",
+		},
+		PropertySignals: store.PropertySignals{
+			Name:       property.Name,
+			RentAmount: property.RentAmount.InexactFloat64(),
+			Address:    utils.Deref(property.Address),
+			FormError:  "",
+		},
+	}).Render(r.Context(), w)
+}
+
 func (h *PageHandler) CreateTradePage(w http.ResponseWriter, r *http.Request) {
 	leaseId := r.URL.Query().Get("lease_id")
 
@@ -189,8 +234,8 @@ func (h *PageHandler) CreateTradePage(w http.ResponseWriter, r *http.Request) {
 
 	page.CreateTradePage(page.CreateTradePageProps{
 		LeaseId:      leaseId,
-		TenantName:   *leaseDetails.TenantName,
-		PropertyName: *leaseDetails.PropertyName,
+		TenantName:   utils.Deref(leaseDetails.TenantName),
+		PropertyName: utils.Deref(leaseDetails.PropertyName),
 
 		// current month until next month (prev rent day to next rent day)
 		RentValidityPeriod: leaseDetails.ExpiryDate.Format("Jan-02-2006") + " to " + utils.ComputeNextExpiryDate(leaseDetails.ExpiryDate, int(leaseDetails.ExpectedRentDay)).Format("Jan-02-2006"),

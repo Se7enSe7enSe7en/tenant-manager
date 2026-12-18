@@ -1,4 +1,5 @@
 // Service for tenant registration including creating the lease
+// TODO: I'm starting to think that it would be better if RegisterTenantWithLease is just CreateTenant in tenant service, refactor later
 
 package service
 

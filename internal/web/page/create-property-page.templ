@@ -16,7 +16,7 @@ type CreatePropertyVM struct {
 
 templ CreatePropertyPage() {
 	{{
-		signals := utils.Signals("create_property_signals", store.CreatePropertySignals{
+		signals := utils.Signals("create_property_signals", store.PropertySignals{
 			Name:       "",
 			RentAmount: 0,
 			Address:    "",

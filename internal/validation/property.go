@@ -30,7 +30,7 @@ var CreatePropertyError = struct {
 	InvalidRentAmount: errors.New("invalid rent amount, min amount is 0, max amount is 99,999,999.99"),
 }
 
-func CheckCreatePropertySignals(signals store.CreatePropertySignals) error {
+func CheckCreatePropertySignals(signals store.PropertySignals) error {
 	if signals.Name == "" {
 		return CreatePropertyError.NoPropertyName
 	}
