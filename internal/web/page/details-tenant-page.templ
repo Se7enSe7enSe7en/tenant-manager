@@ -18,9 +18,7 @@ templ DetailsTenantPage(props DetailsTenantPageProps) {
 	{{
 		tenantSignals := utils.Signals("tenant_signals", props.TenantSignals)
 		propertySignals := utils.Signals("property_signals", props.PropertySignals)
-		localSignals := utils.Signals("local_signals", struct {
-			Tenant
-		})
+		// TODO: localSignals := utils.Signals("local_signals", <?: anonymous struct>)
 	}}
 	@layout.Default() {
 		<div class="grid grid-cols-12 gap-4">

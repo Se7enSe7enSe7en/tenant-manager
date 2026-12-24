@@ -61,7 +61,7 @@ templ TenantCard(props TenantCardProps) {
 				<div class="flex flex-col gap-2">
 					@status.Badge(status.BadgeProps{Status: props.Status})
 					<div class="flex flex-col p-1 justify-end">
-						<p class="flex justify-end truncate text-xs">Next Due Date:</p>
+						<p class="flex justify-end truncate text-xs">Valid until:</p>
 						<p class="font-bold">{ props.NextDueDate }</p>
 					</div>
 				</div>
